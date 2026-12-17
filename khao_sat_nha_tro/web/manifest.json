@@ -1,0 +1,35 @@
+{
+    "name": "Khảo sát nhà trọ sinh viên",
+    "short_name": "Khảo sát trọ",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#DCF3E9",
+    "theme_color": "#006454",
+    "description": "Ứng dụng khảo sát nhà trọ sinh viên Offline-First",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

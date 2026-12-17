@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: khao-sat-nha-tro-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/KhaoSatNhaTro.Api/Dockerfile
+    dockerContext: ./backend/KhaoSatNhaTro.Api
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_KEY
+        generateValue: true

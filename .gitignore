@@ -1,0 +1,23 @@
+# .NET / C#
+backend/**/bin/
+backend/**/obj/
+backend/**/publish/
+*.user
+*.suo
+*.db
+*.db-shm
+*.db-wal
+
+# Flutter / Dart
+khao_sat_nha_tro/build/
+khao_sat_nha_tro/.dart_tool/
+khao_sat_nha_tro/.flutter-plugins
+khao_sat_nha_tro/.flutter-plugins-dependencies
+khao_sat_nha_tro/android/.gradle/
+khao_sat_nha_tro/ios/Pods/
+
+# IDE & OS
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
