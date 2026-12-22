@@ -37,18 +37,14 @@ public class AuthController : ControllerBase
             return Unauthorized(ApiResponse<LoginData>.Fail("Sai mã CTV hoặc mật khẩu."));
         }
 
-        // Device lock check (tuong duong checkidmay)
+        // Cập nhật thiết bị đăng nhập gần nhất (cho phép dùng linh hoạt trên nhiều điện thoại)
         if (!string.IsNullOrWhiteSpace(request.DeviceId))
         {
-            if (string.IsNullOrWhiteSpace(user.DeviceId))
+            var incomingDevice = request.DeviceId.Trim();
+            if (!string.Equals(user.DeviceId, incomingDevice, StringComparison.OrdinalIgnoreCase))
             {
-                user.DeviceId = request.DeviceId.Trim();
+                user.DeviceId = incomingDevice;
                 await _db.SaveChangesAsync();
-            }
-            else if (!string.Equals(user.DeviceId, request.DeviceId.Trim(), StringComparison.OrdinalIgnoreCase))
-            {
-                return StatusCode(StatusCodes.Status403Forbidden,
-                    ApiResponse<LoginData>.Fail("Tài khoản đã được gắn với thiết bị khác. Liên hệ quản trị viên để mở khóa."));
             }
         }
 
