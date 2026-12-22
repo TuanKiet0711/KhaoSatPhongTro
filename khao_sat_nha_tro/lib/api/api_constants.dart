@@ -5,13 +5,22 @@ import 'package:khao_sat_nha_tro/shared/utils/storage_helper.dart';
 class ApiConstants {
   ApiConstants._();
 
+  static const String defaultProductionUrl =
+      'https://khaosatphongtro.onrender.com/';
+
   static String get baseUrl {
     final custom = StorageHelper.customBaseUrl.trim();
     if (custom.isNotEmpty) {
       return custom.endsWith('/') ? custom : '$custom/';
     }
 
-    var envUrl = (dotenv.env['API_BASE_URL'] ?? 'http://10.0.2.2:5100/').trim();
+    var envUrl = (dotenv.isInitialized
+            ? dotenv.env['API_BASE_URL']
+            : null) ??
+        defaultProductionUrl;
+    envUrl = envUrl.trim();
+    if (envUrl.isEmpty) envUrl = defaultProductionUrl;
+
     // Tự động map sang localhost khi chạy Web PWA / Windows / iOS Simulator ở môi trường dev
     if ((kIsWeb || defaultTargetPlatform != TargetPlatform.android) &&
         envUrl.contains('10.0.2.2')) {

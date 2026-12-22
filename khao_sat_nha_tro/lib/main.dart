@@ -18,7 +18,12 @@ Future<void> main() async {
   if (kIsWeb) {
     databaseFactory = databaseFactoryFfiWeb;
   }
-  await dotenv.load(fileName: '.env');
+  try {
+    await dotenv.load(fileName: '.env');
+  } catch (_) {
+    // Một số static host (như Netlify) chặn file bắt đầu bằng dấu chấm (.env),
+    // khi đó ApiConstants sẽ dùng URL production mặc định.
+  }
   await StorageHelper.init();
   _configureEasyLoading();
   runApp(const KhaoSatNhaTroApp());
